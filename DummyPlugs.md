@@ -115,7 +115,36 @@ In scenarios where not all devices support HDR, streaming with HDR disabled on t
 Installing this script configures your host to disable HDR if the client lacks support, effectively addressing the issue of washed-out colors.
 
 It is still beneficial to activate HDR on clients that lack HDR support to enable 10-bit color and reduce color banding, though. 
-```
 
 
 
+
+
+
+### Enabling HDR Support on DisplayPort/HDMI Dummy Plugs
+
+As previously mentioned in the guide, most dummy plugs are not sold with HDR enabled, and Windows will not allow HDR activation unless the hardware's EDID supports it. However, you can enable HDR by flashing a modified EDID onto the dummy plug. Below is a detailed process for enabling HDR on dummy plugs:
+
+1. **Flash an EDID File with HDR Capability**:
+   - To activate HDR, you need to overwrite the default EDID of the dummy plug with an HDR-capable EDID file. Note that if the dummy plug's EDID is write-locked by the manufacturer, this method may not be viable, and you might need to consider using a different dummy plug.
+
+2. **Select the Appropriate EDID File**:
+   - For HDMI dummy plugs, [download the dummy.bin file here](https://github.com/Nonary/documentation/blob/main/dummy.bin?raw=true). This file should be compatible as long as your HDMI dummy plug supports 4k 60Hz.
+   - For DisplayPort plugs, [download the dp_dummy.bin file here](https://github.com/Nonary/documentation/blob/main/dp_dummy.bin?raw=true). If the dummy plug you have does not meet the specifications mentioned, use the Custom Resolution Utility (CRU) to remove the 4k 60Hz resolutions before proceeding with the EDID flash.
+
+3. **Proceed with Caution**:
+   - Flashing the EDID carries a small risk of bricking the dummy plug, rendering it non-functional. This is a rare occurrence, and the plug often can be restored to its original state.
+
+4. **Flashing Process**:
+   Download the EDID Writer tool from [Blur Busters Forum](https://forums.blurbusters.com/viewtopic.php?t=9889).
+
+   - **Backup Current EDID**: Always back up the current EDID before flashing.
+   - **Load the EDID File**: Launch the flashing tool and load the bin file appropriate for your plug (as detailed in step 2).
+   - **Flash the EDID**: 
+     - Connect your dummy plug to your computer.
+     - Ensure the dummy plug is detected by the flashing tool.
+     - Follow the on-screen instructions to flash the new EDID to the dummy plug.
+   - **Reboot**: Restart your computer to ensure the new settings take effect.
+
+
+By following these steps, you should be able to enable HDR on a dummy plug, allowing Windows to recognize and use HDR capabilities through the modified EDID.
