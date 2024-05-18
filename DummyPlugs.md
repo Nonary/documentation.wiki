@@ -122,7 +122,7 @@ Download here: [AutoHDR script](https://github.com/Nonary/AutoHDRSwitch/releases
 
 ##### RTSS Limiter
 
-As mentioned in the #windows-configuration section, we have to disable VSYNC in order to benefit the most from dummy plugs. We also need to apply a frame rate limit on games to keep the frametimes at an even pace and eliminate microstuttering. I recommend using RTSS to do this, and I also made a script that will automatically apply a global frame rate limit in RTSS to match the stream's requested framerate. This is especially important if you have devices with odd refresh rates (like the Steam Deck's 90Hz refresh rate).
+As mentioned in the [Windows Configuration](#windows-configuration) section, we have to disable VSYNC in order to benefit the most from dummy plugs. We also need to apply a frame rate limit on games to keep the frametimes at an even pace and eliminate microstuttering. I recommend using RTSS to do this, and I also made a script that will automatically apply a global frame rate limit in RTSS to match the stream's requested framerate. This is especially important if you have devices with odd refresh rates (like the Steam Deck's 90Hz refresh rate).
 
 Download here: [RTSS Limiter](https://github.com/Nonary/RTSSLimiter/releases/latest)
 
@@ -151,7 +151,7 @@ To enable 10-bit color on dummy plugs at high resolutions, follow these steps:
 
    The third step essentially automates swapping your dummy plug to 30hz if it is at a high resolution.
 
-   Don't be discouraged by the low refresh rate, you'll still be able to stream at 120fps or higher. Refer to the #windows-configuration section mentioned earlier in this guide for more information on how to do that.
+   **NOTE**: Don't be discouraged by the low refresh rate, you'll still be able to stream at 120fps or higher. Refer to the [Windows Configuration](#windows-configuration) section mentioned earlier in this guide for more information on how to do that.
 
 
 ### Enabling HDR Support on DisplayPort/HDMI Dummy Plugs
