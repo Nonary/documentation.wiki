@@ -178,7 +178,7 @@ As previously mentioned in the guide, most dummy plugs are not sold with HDR ena
    - **Reboot**: Restart your computer to ensure the new settings take effect.
 
 #### Troubleshooting
-If you encounter any issues with enabling HDR after successfully flashing, ensure you have rebooted the computer. Additionally, run the `reset-all.exe` program from CRU to ensure that the computer reads directly from the hardware EDID if there are potential conflicts.
+If you encounter any issues with enabling HDR after successfully flashing, follow the recommended steps below:
 
 **Steps:**
 1. Reboot the computer.
