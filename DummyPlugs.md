@@ -83,17 +83,15 @@ This can cause problems with dummy plugs because they often lack high refresh ra
 
 **Recommendation:**
 - **Install Windows 11:** Windows 11 includes a new feature that allows most games to run in borderless windowed mode without forcing VSync, enabling high-framerate streaming even if your dummy plug doesn't support a high refresh rate.
-- **Enable Windowed Game Optimizations**  
-https://www.elevenforum.com/t/turn-on-or-off-optimizations-for-windowed-games-in-windows-11.4943/#One
-
+- **Enable Windowed Game Optimizations:**  
+[Enable Optimizations for Windowed Games in Windows 11](https://www.elevenforum.com/t/turn-on-or-off-optimizations-for-windowed-games-in-windows-11.4943/#One)
 
 **If you do not have Windows 11:**
-- Ensure every game is in full-screen mode with VSync disabled. Be aware that many games incorrectly claim to be in full-screen mode while actually running in borderless windowed mode. 
-- Using SpecialK can help, but it may be flagged as a hack tool in multiplayer games and is significantly less effective than Windows 11's built-in feature.
-- Alternatively, use the IDDSample Driver for high-resolution streaming, but it is known for performance issues and is not recommended.
+- Ensure every game is in full-screen mode with VSync disabled. Be aware that many games incorrectly claim to be in full-screen mode while actually running in borderless windowed mode. Unfortunately, doing this also means you won't be able to script resolution matching with your client, because each game would have its own custom resolution settings.
+- Using other tools such as SpecialK can help force games into borderless windowed mode, but it may be flagged as a hack tool in multiplayer games and is significantly less effective than Windows 11's built-in feature.
+- As a last resort, use the IDDSample Driver for high-resolution streaming, but it is known for performance issues and is not recommended.
 
 In summary, for the best streaming performance and experience, upgrading to Windows 11 is highly advisable due to its enhanced support for borderless windowed gaming without VSync constraints.
-
 
 ### Configuring Sunshine for Dummy Plugs
 
@@ -110,7 +108,7 @@ Another added benefit is that by disabling the other monitors with this script, 
 ##### Auto Resolution Matching
 This script automates the process of matching the host's resolution to the client's, and configures overrides crucial for hardware dummy plugs. This allows the client to stream at a higher frame rate than the host's capabilities.
 
-For example, I configured an override to set my host to 3840x2400 at 30Hz when I stream on my Steam Deck, which operates at 2560x1600 90Hz. Although my dummy plug cannot support the high refresh rate, all my games perform well with this setup (as outlined in the section "Requirement for Dummy Plugs").
+For example, I configured an override to set my host to 3840x2400 at 30Hz when I stream on my Steam Deck, which operates at 2560x1600 90Hz. Although my dummy plug cannot support the high refresh rate, all my games perform well with this setup as mentioned in the [Windows Configuration](#windows-configuration)
 
 Download here: [Resolution Automation Script](https://github.com/Nonary/ResolutionAutomation/releases/latest).
 
@@ -179,5 +177,14 @@ As previously mentioned in the guide, most dummy plugs are not sold with HDR ena
      - Follow the on-screen instructions to flash the new EDID to the dummy plug.
    - **Reboot**: Restart your computer to ensure the new settings take effect.
 
+#### Troubleshooting
+If you encounter any issues with enabling HDR after successfully flashing, ensure you have rebooted the computer. Additionally, run the `reset-all.exe` program from CRU to ensure that the computer reads directly from the hardware EDID if there are potential conflicts.
 
-By following these steps, you should be able to enable HDR on a dummy plug, allowing Windows to recognize and use HDR capabilities through the modified EDID.
+**Steps:**
+1. Reboot the computer.
+   - (Optional): Backup your non-dummy plug EDID in CRU so it can be restored later.
+2. Run `reset-all.exe` from CRU.
+3. Run `restart64.exe` from CRU.
+   - (Optional): Restore the backed up EDID you saved earlier. Do not restore the dummy plug EDID; it should read directly from the hardware EDID instead.
+
+**Note:** Make sure to backup your existing EDID for your other monitors if you have made any custom changes to those. Feel free to restore those backups as needed.
