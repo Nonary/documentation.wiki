@@ -129,6 +129,8 @@ Download here: [RTSS Limiter](https://github.com/Nonary/RTSSLimiter/releases/lat
 
 To enable 10-bit color on dummy plugs at high resolutions, follow these steps:
 
+**TIP**: If you've already downloaded my recommended EDID files from the [Enabling HDR](#enabling-hdr-support-on-displayporthdmi-dummy-plugs) section, you don't have to add the 30hz resolutions because I've already added them for you. You will still need to follow Step 3 to enable the automatic 10-bit color via scripting though.
+
 1. **Create a New Resolution in CRU:**
    - Open CRU (Custom Resolution Utility).
    - Create a new resolution either through detailed resolutions (for non-standard resolutions such as non 16:9) or via the TV Resolutions data block.
