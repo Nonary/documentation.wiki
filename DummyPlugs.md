@@ -126,11 +126,9 @@ Download here: [RTSS Limiter](https://github.com/Nonary/RTSSLimiter/releases/lat
 
 
 ### Enabling 10-bit Color on Dummy Plugs at High Resolutions
-Moonlight can stream at 10-bit color, as long as you've enabled the HDR setting in the client settings. Even if your client device does not support HDR, it is important to keep that enabled in order to enable the 10-bit color streaming capability. Although keep in mind you will need to make sure your PC has HDR turned off, otherwise you will get overblown colors.### Enabling 10-bit Color on Dummy Plugs at High Resolutions
+Moonlight can stream at 10-bit color, as long as you've enabled the HDR setting in the client settings. Even if your client device does not support HDR, it is important to keep that enabled in order to enable the 10-bit color streaming capability. Although keep in mind you will need to make sure your PC has HDR turned off, otherwise you will get overblown colors.
 
-Moonlight can stream at 10-bit color as long as you've enabled the HDR setting in the client settings. Even if your client device does not support HDR, it is important to keep that enabled to enable the 10-bit color streaming capability. However, ensure your PC has HDR turned off; otherwise, you will get overblown colors.
-
-**TIP**: If you've already downloaded my recommended EDID files from the [Enabling HDR](#enabling-hdr-support-on-displayporthdmi-dummy-plugs) section, you don't have to add the 30Hz resolutions because I've already added them for you. You will still need to follow Step 3 to enable automatic 10-bit color via scripting.
+**TIP**: If you've already downloaded my recommended EDID files from the [Enabling HDR](#enabling-hdr-support-on-displayporthdmi-dummy-plugs) section, you don't have to add the 30Hz resolutions because I've already added them for you. You will still need to follow Step 5 though to enable automatic 10-bit color via scripting.
 
 1. **Create a New Resolution in CRU:**
    - Open CRU (Custom Resolution Utility).
