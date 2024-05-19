@@ -126,8 +126,9 @@ Download here: [RTSS Limiter](https://github.com/Nonary/RTSSLimiter/releases/lat
 
 
 ### Enabling 10-bit Color on Dummy Plugs at High Resolutions
+Moonlight can stream at 10-bit color, as long as you've enabled the HDR setting in the client settings. Even if your client device does not support HDR, it is important to keep that enabled in order to enable the 10-bit color streaming capability. Although keep in mind you will need to make sure your PC has HDR turned off, otherwise you will get overblown colors.### Enabling 10-bit Color on Dummy Plugs at High Resolutions
 
-To enable 10-bit color on dummy plugs at high resolutions, follow these steps:
+Moonlight can stream at 10-bit color as long as you've enabled the HDR setting in the client settings. Even if your client device does not support HDR, it is important to keep that enabled to enable the 10-bit color streaming capability. However, ensure your PC has HDR turned off; otherwise, you will get overblown colors.
 
 **TIP**: If you've already downloaded my recommended EDID files from the [Enabling HDR](#enabling-hdr-support-on-displayporthdmi-dummy-plugs) section, you don't have to add the 30Hz resolutions because I've already added them for you. You will still need to follow Step 3 to enable automatic 10-bit color via scripting.
 
@@ -154,11 +155,12 @@ To enable 10-bit color on dummy plugs at high resolutions, follow these steps:
 
 **Note**: There is no difference in quality when it comes to streaming and having 10 or 12-bit color since Sunshine encodes at a maximum of 10 bits. The only reason you have to pick 12-bit or 10-bit is that HDMI dummy plugs do not appear to work well with 10-bit at 4K 30Hz.
 
-3. **Download and Configure Resolution Matcher:**
+5. **Download and Configure Resolution Matcher:**
    - Download the v3.0 version of Resolution Matcher from [this link](https://github.com/Nonary/ResolutionAutomation/releases/v3.0).
-   - Under the `force10BitDepthOnUnsupportedDevices` section, change the `enabled` property from `false` to `true`. 
+   - Under the `force10BitDepthOnUnsupportedDevices` section, change the `enabled` property from `false` to `true`.
 
-   The third step essentially automates swapping your dummy plug to 30hz if it is at a high resolution.
+   The script above automates matching the client resolution. The feature you just enabled will swap the refresh rate to 30Hz if you have HDR  enabled, which is required to stream at 10-bit color as mentioned earlier.
+
 
    **NOTE**: Don't be discouraged by the low refresh rate, you'll still be able to stream at 120fps or higher. Refer to the [Windows Configuration](#windows-configuration) section mentioned earlier in this guide for more information on how to do that.
 
