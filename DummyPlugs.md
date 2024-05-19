@@ -129,21 +129,30 @@ Download here: [RTSS Limiter](https://github.com/Nonary/RTSSLimiter/releases/lat
 
 To enable 10-bit color on dummy plugs at high resolutions, follow these steps:
 
-**TIP**: If you've already downloaded my recommended EDID files from the [Enabling HDR](#enabling-hdr-support-on-displayporthdmi-dummy-plugs) section, you don't have to add the 30hz resolutions because I've already added them for you. You will still need to follow Step 3 to enable the automatic 10-bit color via scripting though.
+**TIP**: If you've already downloaded my recommended EDID files from the [Enabling HDR](#enabling-hdr-support-on-displayporthdmi-dummy-plugs) section, you don't have to add the 30Hz resolutions because I've already added them for you. You will still need to follow Step 3 to enable automatic 10-bit color via scripting.
 
 1. **Create a New Resolution in CRU:**
    - Open CRU (Custom Resolution Utility).
-   - Create a new resolution either through detailed resolutions (for non-standard resolutions such as non 16:9) or via the TV Resolutions data block.
+   - Create a new resolution either through detailed resolutions (for non-standard resolutions such as non-16:9) or via the TV Resolutions data block.
    - For example, add 4K30Hz to the TV Resolutions block.
    - Save and apply the settings using `reset-64.exe`.
 
-2. **Configure the Dummy Plug:**
+2. **Update Colimetry Block:**
+   - Ensure all of the BT.2020 options are checked.
+
+3. **Update HDMI Blocks:**
+   - For each HDMI block, open it and enable all the color options under color formats.
+   - For the HDMI 2.1 block, enable all options under YCbCr deep color and Display Stream Compression.
+
+4. **Configure the Dummy Plug:**
    - Set the dummy plug as an extended screen.
-   - Open the NVIDIA Control Panel and adjust the resolution to 1080p, make sure you have the dummy plug monitor selected.
-   - Set the color settings to 10-bit color.
+   - Open the NVIDIA Control Panel and adjust the resolution to 1080p, making sure you have the dummy plug monitor selected.
+   - **IMPORTANT**: Set the color settings to 12-bit color if you have an HDMI dummy plug; otherwise, set it to 10-bit color.
    - Apply the changes, then close and reopen the NVIDIA Control Panel.
    - Change the resolution to 3840x2160 @ 30Hz.
-   - The color depth should now be set to 10-bit in Windows.
+   - The color depth should now be set to 12-bit or 10-bit (depending on whether you have an HDMI or DP plug).
+
+**Note**: There is no difference in quality when it comes to streaming and having 10 or 12-bit color since Sunshine encodes at a maximum of 10 bits. The only reason you have to pick 12-bit or 10-bit is that HDMI dummy plugs do not appear to work well with 10-bit at 4K 30Hz.
 
 3. **Download and Configure Resolution Matcher:**
    - Download the v3.0 version of Resolution Matcher from [this link](https://github.com/Nonary/ResolutionAutomation/releases/v3.0).
@@ -188,5 +197,3 @@ If you encounter any issues with enabling HDR after successfully flashing, follo
 2. Run `reset-all.exe` from CRU.
 3. Run `restart64.exe` from CRU.
    - (Optional): Restore the backed up EDID you saved earlier. Do not restore the dummy plug EDID; it should read directly from the hardware EDID instead.
-
-**Note:** Make sure to backup your existing EDID for your other monitors if you have made any custom changes to those. Feel free to restore those backups as needed.
