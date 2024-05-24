@@ -18,10 +18,17 @@ These recommendations are based on availability in the United States. If you dis
 
 ### Top-Level Perks of Dummy Plugs (Virtual or Hardware)
 
-1. **Privacy**: When streaming games from a dummy display, the content remains invisible on the host computer. This allows for private streaming of content like anime visual novels directly to your bedroom without concern for others' reactions.
-2. **Virtual Audio**: Dummy plugs facilitate audio forwarding, which is crucial when dealing with low-volume audio outputs like certain gaming headsets. This setup prevents sound from playing on the host computer while streaming, thus enhancing privacy and control.
-3. **Highly Recommended for Multi-Monitor Setups**: In dual monitor setups, applications may not open on the intended screen. A dummy plug ensures that all content opens on the designated streaming screen and retains window locations post-stream, reducing the hassle of repositioning programs.
-4. **Stability**: Monitors can enter deep sleep modes, causing issues like reduced resolution or streaming interruptions. A dummy plug eliminates these concerns, maintaining stable display settings.
+1. **Privacy**: 
+   - When streaming games using a dummy display, the content remains invisible on the host computer. This enables private streaming of content such as anime visual novels directly to your bedroom, avoiding concerns about others' reactions.
+
+2. **Built-in Virtual Audio**: 
+   - Both HDMI and DP Dummy plugs can be configured with speakers, allowing you to set up Sunshine to output audio to them. This ensures that your PC doesn't play sound while streaming, further enhancing privacy. Additionally, it can resolve issues with low volume output for users with SteelSeries headsets.
+
+3. **Highly Recommended for Multi-Monitor Setups**: 
+   - In dual monitor setups, applications might not open on the intended screen. A dummy plug ensures that all content opens on the designated streaming screen and retains window locations post-stream, reducing the hassle of repositioning programs.
+
+4. **Stability**: 
+   - Monitors can enter deep sleep modes, causing issues like reduced resolution and potentially breaking Sunshine until the monitor is awake again. A dummy plug eliminates these concerns by maintaining stable display settings, as it is always awake and available.
 
 ### Main Cons of Dummy Plugs
 
