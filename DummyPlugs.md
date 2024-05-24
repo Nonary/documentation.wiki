@@ -73,25 +73,24 @@ Dummy plugs offer a seamless streaming experience once properly set up, signific
 
 Note: Virtual screens also struggle with high resolutions, frame rates, and bit depth but can still provide an acceptable experience. However, for optimal performance, using a dummy plug is recommended despite its limitations, as most games function adequately.
 
-### Windows Configuration
+### Configuration
 
-#### Importance of Borderless Windowed Gaming
+#### Borderless Windowed Mode
+To get the most out of games, run them in borderless windowed mode. This mode inherits the resolution from the desktop, and I offer scripts to automate this for a seamless experience. 
 
-To ensure a seamless experience, such as scripting changes in aspect ratios while streaming (e.g., Steam Deck at 16:10 and host at 16:9, or a widescreen setup with a 16:9 client), it is recommended to play games in borderless windowed mode. Many games offer this feature, but it's important to note that running in borderless windowed mode often forces VSync for most games (unless the game uses DirectX 11 or above).
+However, a downside of borderless windowed mode is that it forces VSync. If you have a low refresh rate dummy plug, this can be an issue unless you use Windows 11 or tools like SpecialK. The alternative is full-screen mode, but it doesn’t match the desktop resolution. Also, some games falsely claim to be full-screen when they are actually in borderless windowed mode. If you're using Windows 10, this can be a problem because borderless windowed mode will force VSync.
 
-This can cause problems with dummy plugs because they often lack high refresh rate options, limiting the maximum FPS you can stream at.
+#### Bypassing the 30Hz Refresh Rate Limit
+A common concern is that if your dummy plug is limited to 4K 30Hz (e.g., for 10-bit HDR), you might think games will be locked to 30FPS. This is not the case; you can still stream above 30FPS if the game allows you to turn off VSync, which most modern games do. The caveat is that desktop usage, like browsing the internet, will be locked to the refresh rate because the OS forces VSync. 
 
-**Recommendation:**
-- **Install Windows 11:** Windows 11 includes a new feature that allows most games to run in borderless windowed mode without forcing VSync, enabling high-framerate streaming even if your dummy plug doesn't support a high refresh rate.
-- **Enable Windowed Game Optimizations:**  
-[Enable Optimizations for Windowed Games in Windows 11](https://www.elevenforum.com/t/turn-on-or-off-optimizations-for-windowed-games-in-windows-11.4943/#One)
+**If you have Windows 11:**
+Windows 11 includes a feature that allows most games to run in borderless windowed mode without forcing VSync, enabling high-framerate streaming even if your dummy plug doesn’t support a high refresh rate. [Enable Optimizations for Windowed Games in Windows 11](https://www.elevenforum.com/t/turn-on-or-off-optimizations-for-windowed-games-in-windows-11.4943/#One)
 
 **If you do not have Windows 11:**
-- Ensure every game is in full-screen mode with VSync disabled. Be aware that many games incorrectly claim to be in full-screen mode while actually running in borderless windowed mode. Unfortunately, doing this also means you won't be able to script resolution matching with your client, because each game would have its own custom resolution settings.
-- Using other tools such as SpecialK can help force games into borderless windowed mode, but it may be flagged as a hack tool in multiplayer games and is significantly less effective than Windows 11's built-in feature.
+- Ensure every game is in full-screen mode with VSync disabled. Be aware that many games incorrectly claim to be in full-screen mode while actually running in borderless windowed mode, and older games likely will force VSync.
+- Using tools like SpecialK can help force games into borderless windowed mode, but it may be flagged as a hack tool in multiplayer games and is less effective than Windows 11's built-in feature.
 - As a last resort, use the IDDSample Driver for high-resolution streaming, but it is known for performance issues and is not recommended.
 
-In summary, for the best streaming performance and experience, upgrading to Windows 11 is highly advisable due to its enhanced support for borderless windowed gaming without VSync constraints.
 
 ### Configuring Sunshine for Dummy Plugs
 
@@ -100,17 +99,17 @@ In summary, for the best streaming performance and experience, upgrading to Wind
 ##### Monitor Swap
 While Sunshine supports the capability of selecting a display for streaming setup, it is generally not recommended to use this feature due to known issues with how Windows manages display names. Specifically, Sunshine attempts to match the display by name, but these names frequently change due to Windows glitches, causing instability. This results in Sunshine attempting to set up streaming on a display that has been renamed, ultimately leading to streaming failures.
 
-This script automatically switches to your dummy plug (whether virtual or hardware). You can download it here: [Monitor Swap Automation Script](https://github.com/Nonary/MonitorSwapAutomation/releases/latest).
+The script functions by essentially disabling all monitors, except for the dummy plug. This will force the operating system to move all programs to the dummy plugs screen, and once the monitors have been restored when you end the stream, they will snap back at the exact same spots they where prior to streaming, so you won't have to worry about moving things around.
 
-Another added benefit is that by disabling the other monitors with this script, all of your programs will automatically open on your dummy plug and will retain their original spots without having you move them around once you're finished streaming.
-
+You can download it here: [Monitor Swap Automation Script](https://github.com/Nonary/MonitorSwapAutomation/releases/latest).
 
 ##### Auto Resolution Matching
-This script automates the process of matching the host's resolution to the client's, and configures overrides crucial for hardware dummy plugs. This allows the client to stream at a higher frame rate than the host's capabilities.
 
-For example, I configured an override to set my host to 3840x2400 at 30Hz when I stream on my Steam Deck, which operates at 2560x1600 90Hz. Although my dummy plug cannot support the high refresh rate, all my games perform well with this setup as mentioned in the [Windows Configuration](#windows-configuration)
+If you need to stream across multiple aspect ratios, such as a Steam Deck at 16:10, and require the host to match that aspect ratio, using this script is recommended. It also has additional capabilities, such as setting the host to different resolutions than the client. This is particularly useful for devices like the Steam Deck, where you might want to stream at 2560x1600 but set the host resolution to 3840x2400 instead. If your hardware can handle the higher resolution, use it. The Steam Deck benefits significantly from supersampling due to its high PPI display, making increased resolution essential for smoothing out edges and enhancing quality. Similarly, the reverse can apply; for instance, you might have a mobile device and want to stream at 480p while keeping the host resolution at 4K. You can add an override for that scenario as well.
 
-Download here: [Resolution Automation Script](https://github.com/Nonary/ResolutionAutomation/releases/latest).
+In the scenario mentioned above, I configured an override to set my host to 3840x2400 at 30Hz when streaming on my Steam Deck, which operates at 2560x1600 at 90Hz. Although my dummy plug cannot support the high refresh rate, all my games perform well with this setup, as detailed in the [Bypassing the 30Hz Refresh Rate Limit](#bypassing-the-30hz-refresh-rate-limit) section.
+
+Download the script here: [Resolution Automation Script](https://github.com/Nonary/ResolutionAutomation/releases/latest).
 
 ##### HDR Toggler
 
@@ -120,7 +119,7 @@ Download here: [AutoHDR script](https://github.com/Nonary/AutoHDRSwitch/releases
 
 ##### RTSS Limiter
 
-As mentioned in the [Windows Configuration](#windows-configuration) section, we have to disable VSYNC in order to benefit the most from dummy plugs. We also need to apply a frame rate limit on games to keep the frametimes at an even pace and eliminate microstuttering. I recommend using RTSS to do this, and I also made a script that will automatically apply a global frame rate limit in RTSS to match the stream's requested framerate. This is especially important if you have devices with odd refresh rates (like the Steam Deck's 90Hz refresh rate).
+As mentioned in the [Bypassing the 30hz limit](#bypassing-the-30hz-refresh-rate-limit) section, we have to disable VSYNC in order to benefit the most from dummy plugs. We also need to apply a frame rate limit on games to keep the frametimes at an even pace and eliminate microstuttering. I recommend using RTSS to do this, and I also made a script that will automatically apply a global frame rate limit in RTSS to match the stream's requested framerate. This is especially important if you have devices with odd refresh rates (like the Steam Deck's 90Hz refresh rate).
 
 Download here: [RTSS Limiter](https://github.com/Nonary/RTSSLimiter/releases/latest)
 
@@ -128,8 +127,7 @@ Download here: [RTSS Limiter](https://github.com/Nonary/RTSSLimiter/releases/lat
 ### Enabling 10-bit Color on Dummy Plugs at High Resolutions
 Moonlight can stream at 10-bit color, as long as you've enabled the HDR setting in the client settings. Even if your client device does not support HDR, it is important to keep that enabled in order to enable the 10-bit color streaming capability. Although keep in mind you will need to make sure your PC has HDR turned off, otherwise you will get overblown colors.
 
-**TIP**: If you've already downloaded my recommended EDID files from the [Enabling HDR](#enabling-hdr-support-on-displayporthdmi-dummy-plugs) section, you don't have to add the 30Hz resolutions because I've already added them for you. You will still need to follow Step 5 though to enable automatic 10-bit color via scripting.
-
+**TIP**: The first 3 steps can be skipped if you've already downloaded my recommended EDID files from the [Enabling HDR](#enabling-hdr-support-on-displayporthdmi-dummy-plugs) section, because these EDIDs have already added the necessary settings for 10/12 bit HDR. 
 1. **Create a New Resolution in CRU:**
    - Open CRU (Custom Resolution Utility).
    - Create a new resolution either through detailed resolutions (for non-standard resolutions such as non-16:9) or via the TV Resolutions data block.
@@ -143,7 +141,7 @@ Moonlight can stream at 10-bit color, as long as you've enabled the HDR setting 
    - For each HDMI block, open it and enable all the color options under color formats.
    - For the HDMI 2.1 block, enable all options under YCbCr deep color and Display Stream Compression.
 
-4. **Configure the Dummy Plug:**
+4. **Configuring the Dummy Plug:**
    - Set the dummy plug as an extended screen.
    - Open the NVIDIA Control Panel and adjust the resolution to 1080p, making sure you have the dummy plug monitor selected.
    - **IMPORTANT**: Set the color settings to 12-bit color if you have an HDMI dummy plug; otherwise, set it to 10-bit color.
@@ -160,7 +158,7 @@ Moonlight can stream at 10-bit color, as long as you've enabled the HDR setting 
    The script above automates matching the client resolution. The feature you just enabled will swap the refresh rate to 30Hz if you have HDR  enabled, which is required to stream at 10-bit color as mentioned earlier.
 
 
-   **NOTE**: Don't be discouraged by the low refresh rate, you'll still be able to stream at 120fps or higher. Refer to the [Windows Configuration](#windows-configuration) section mentioned earlier in this guide for more information on how to do that.
+   **NOTE**: Don't be discouraged by the low refresh rate, you'll still be able to stream at 120fps or higher. Refer to the [Bypassing the 30hz limit](#bypassing-the-30hz-refresh-rate-limit) section mentioned earlier in this guide for more information on how to do that.
 
 
 ### Enabling HDR Support on DisplayPort/HDMI Dummy Plugs
