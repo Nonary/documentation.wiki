@@ -82,6 +82,72 @@ Note: Virtual screens also struggle with high resolutions, frame rates, and bit 
 
 ### Configuration
 
+#### Enabling HDR Support on DisplayPort/HDMI Dummy Plugs
+
+As previously mentioned in the guide, most dummy plugs are not sold with HDR enabled, and Windows will not allow HDR activation unless the hardware's EDID supports it. However, you can enable HDR by flashing a modified EDID onto the dummy plug. Below is a detailed process for enabling HDR on dummy plugs:
+
+1. **Flash an EDID File with HDR Capability**:
+   - To activate HDR, you need to overwrite the default EDID of the dummy plug with an HDR-capable EDID file. Note that if the dummy plug's EDID is write-locked by the manufacturer, this method may not be viable, and you might need to consider using a different dummy plug.
+
+2. **Select the Appropriate EDID File**:
+   - For HDMI dummy plugs, [download the dummy.bin file here](https://github.com/Nonary/documentation/blob/main/dummy.bin?raw=true). This file should be compatible as long as your HDMI dummy plug supports 4k 60Hz.
+   - For DisplayPort plugs, [download the dp_dummy.bin file here](https://github.com/Nonary/documentation/blob/main/dp_dummy.bin?raw=true). If the dummy plug you have does not meet the specifications mentioned, use the Custom Resolution Utility (CRU) to remove the 4k 60Hz resolutions before proceeding with the EDID flash.
+
+3. **Proceed with Caution**:
+   - Flashing the EDID carries a small risk of bricking the dummy plug, rendering it non-functional. This is a rare occurrence, and the plug often can be restored to its original state.
+
+4. **Flashing Process**:
+   Download the EDID Writer tool from [Blur Busters Forum](https://forums.blurbusters.com/viewtopic.php?t=9889).
+
+   - **Backup Current EDID**: Always back up the current EDID before flashing.
+   - **Load the EDID File**: Launch the flashing tool and load the bin file appropriate for your plug (as detailed in step 2).
+   - **Flash the EDID**: 
+     - Connect your dummy plug to your computer.
+     - Ensure the dummy plug is detected by the flashing tool.
+     - Follow the on-screen instructions to flash the new EDID to the dummy plug.
+   - **Reboot**: Restart your computer to ensure the new settings take effect.
+
+#### Enabling 10-bit Color on Dummy Plugs at High Resolutions
+You can stream at 10-bit color depth on Moonlight, as long as you've turned on the HDR setting in Moonlight.
+
+If you're wondering about devices that do not support HDR, you can still benefit from 10-bit color depth as long as you enable HDR in Moonlight, even if your client does not support it. However, in this scenario, you'll want to make sure the HDR setting is turned off on Windows or configure Windows for SDR Brightness of 0. This way, the colors won't wash out.
+
+Keep in mind that not all clients support enabling HDR on devices that do not have HDR capability (such as Moonlight-Qt on Linux). In these cases, you won't be able to stream at 10-bit color, unfortunately.
+
+
+**TIP**: The first 3 steps can be skipped if you've already downloaded my recommended EDID files from the [Enabling HDR](#enabling-hdr-support-on-displayporthdmi-dummy-plugs) section, because these EDIDs have already added the necessary settings for 10/12 bit HDR. 
+1. **Create a New Resolution in CRU:**
+   - Open CRU (Custom Resolution Utility).
+   - Create a new resolution either through detailed resolutions (for non-standard resolutions such as non-16:9) or via the TV Resolutions data block.
+   - For example, add 4K30Hz to the TV Resolutions block.
+   - Save and apply the settings using `reset-64.exe`.
+
+2. **Update Colimetry Block:**
+   - Ensure all of the BT.2020 options are checked.
+
+3. **Update HDMI Blocks:**
+   - For each HDMI block, open it and enable all the color options under color formats.
+   - For the HDMI 2.1 block, enable all options under YCbCr deep color and Display Stream Compression.
+
+4. **Configuring the Dummy Plug:**
+   - Set the dummy plug as an extended screen.
+   - Open the NVIDIA Control Panel and adjust the resolution to 1080p, making sure you have the dummy plug monitor selected.
+   - **IMPORTANT**: Set the color settings to 12-bit color if you have an HDMI dummy plug; otherwise, set it to 10-bit color.
+   - Apply the changes, then close and reopen the NVIDIA Control Panel.
+   - Change the resolution to 3840x2160 @ 30Hz.
+   - The color depth should now be set to 12-bit or 10-bit (depending on whether you have an HDMI or DP plug).
+
+**Note**: There is no difference in quality when it comes to streaming and having 10 or 12-bit color since Sunshine encodes at a maximum of 10 bits. The only reason you have to pick 12-bit or 10-bit is that HDMI dummy plugs do not appear to work well with 10-bit at 4K 30Hz.
+
+5. **Download and Configure Resolution Matcher:**
+   - Download the v3.0 version of Resolution Matcher from [this link](https://github.com/Nonary/ResolutionAutomation/releases/v3.0).
+   - Under the `force10BitDepthOnUnsupportedDevices` section, change the `enabled` property from `false` to `true`.
+
+   The script above automates matching the client resolution. The feature you just enabled will swap the refresh rate to 30Hz if you have HDR  enabled, which is required to stream at 10-bit color as mentioned earlier.
+
+
+   **NOTE**: Don't be discouraged by the low refresh rate, you'll still be able to stream at 120fps or higher. Refer to the [Bypassing the 30hz limit](#bypassing-the-30hz-refresh-rate-limit) section mentioned earlier in this guide for more information on how to do that.
+
 #### Borderless Windowed Mode
 To get the most out of games, run them in borderless windowed mode. This mode inherits the resolution from the desktop, and I offer scripts to automate this for a seamless experience. 
 
@@ -131,67 +197,7 @@ As mentioned in the [Bypassing the 30hz limit](#bypassing-the-30hz-refresh-rate-
 Download here: [RTSS Limiter](https://github.com/Nonary/RTSSLimiter/releases/latest)
 
 
-### Enabling 10-bit Color on Dummy Plugs at High Resolutions
-Moonlight can stream at 10-bit color, as long as you've enabled the HDR setting in the client settings. Even if your client device does not support HDR, it is important to keep that enabled in order to enable the 10-bit color streaming capability. Although keep in mind you will need to make sure your PC has HDR turned off, otherwise you will get overblown colors.
 
-**TIP**: The first 3 steps can be skipped if you've already downloaded my recommended EDID files from the [Enabling HDR](#enabling-hdr-support-on-displayporthdmi-dummy-plugs) section, because these EDIDs have already added the necessary settings for 10/12 bit HDR. 
-1. **Create a New Resolution in CRU:**
-   - Open CRU (Custom Resolution Utility).
-   - Create a new resolution either through detailed resolutions (for non-standard resolutions such as non-16:9) or via the TV Resolutions data block.
-   - For example, add 4K30Hz to the TV Resolutions block.
-   - Save and apply the settings using `reset-64.exe`.
-
-2. **Update Colimetry Block:**
-   - Ensure all of the BT.2020 options are checked.
-
-3. **Update HDMI Blocks:**
-   - For each HDMI block, open it and enable all the color options under color formats.
-   - For the HDMI 2.1 block, enable all options under YCbCr deep color and Display Stream Compression.
-
-4. **Configuring the Dummy Plug:**
-   - Set the dummy plug as an extended screen.
-   - Open the NVIDIA Control Panel and adjust the resolution to 1080p, making sure you have the dummy plug monitor selected.
-   - **IMPORTANT**: Set the color settings to 12-bit color if you have an HDMI dummy plug; otherwise, set it to 10-bit color.
-   - Apply the changes, then close and reopen the NVIDIA Control Panel.
-   - Change the resolution to 3840x2160 @ 30Hz.
-   - The color depth should now be set to 12-bit or 10-bit (depending on whether you have an HDMI or DP plug).
-
-**Note**: There is no difference in quality when it comes to streaming and having 10 or 12-bit color since Sunshine encodes at a maximum of 10 bits. The only reason you have to pick 12-bit or 10-bit is that HDMI dummy plugs do not appear to work well with 10-bit at 4K 30Hz.
-
-5. **Download and Configure Resolution Matcher:**
-   - Download the v3.0 version of Resolution Matcher from [this link](https://github.com/Nonary/ResolutionAutomation/releases/v3.0).
-   - Under the `force10BitDepthOnUnsupportedDevices` section, change the `enabled` property from `false` to `true`.
-
-   The script above automates matching the client resolution. The feature you just enabled will swap the refresh rate to 30Hz if you have HDR  enabled, which is required to stream at 10-bit color as mentioned earlier.
-
-
-   **NOTE**: Don't be discouraged by the low refresh rate, you'll still be able to stream at 120fps or higher. Refer to the [Bypassing the 30hz limit](#bypassing-the-30hz-refresh-rate-limit) section mentioned earlier in this guide for more information on how to do that.
-
-
-### Enabling HDR Support on DisplayPort/HDMI Dummy Plugs
-
-As previously mentioned in the guide, most dummy plugs are not sold with HDR enabled, and Windows will not allow HDR activation unless the hardware's EDID supports it. However, you can enable HDR by flashing a modified EDID onto the dummy plug. Below is a detailed process for enabling HDR on dummy plugs:
-
-1. **Flash an EDID File with HDR Capability**:
-   - To activate HDR, you need to overwrite the default EDID of the dummy plug with an HDR-capable EDID file. Note that if the dummy plug's EDID is write-locked by the manufacturer, this method may not be viable, and you might need to consider using a different dummy plug.
-
-2. **Select the Appropriate EDID File**:
-   - For HDMI dummy plugs, [download the dummy.bin file here](https://github.com/Nonary/documentation/blob/main/dummy.bin?raw=true). This file should be compatible as long as your HDMI dummy plug supports 4k 60Hz.
-   - For DisplayPort plugs, [download the dp_dummy.bin file here](https://github.com/Nonary/documentation/blob/main/dp_dummy.bin?raw=true). If the dummy plug you have does not meet the specifications mentioned, use the Custom Resolution Utility (CRU) to remove the 4k 60Hz resolutions before proceeding with the EDID flash.
-
-3. **Proceed with Caution**:
-   - Flashing the EDID carries a small risk of bricking the dummy plug, rendering it non-functional. This is a rare occurrence, and the plug often can be restored to its original state.
-
-4. **Flashing Process**:
-   Download the EDID Writer tool from [Blur Busters Forum](https://forums.blurbusters.com/viewtopic.php?t=9889).
-
-   - **Backup Current EDID**: Always back up the current EDID before flashing.
-   - **Load the EDID File**: Launch the flashing tool and load the bin file appropriate for your plug (as detailed in step 2).
-   - **Flash the EDID**: 
-     - Connect your dummy plug to your computer.
-     - Ensure the dummy plug is detected by the flashing tool.
-     - Follow the on-screen instructions to flash the new EDID to the dummy plug.
-   - **Reboot**: Restart your computer to ensure the new settings take effect.
 
 #### Troubleshooting
 If you encounter any issues with enabling HDR after successfully flashing, follow the recommended steps below:
