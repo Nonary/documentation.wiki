@@ -146,7 +146,7 @@ Keep in mind that not all clients support enabling HDR on devices that do not ha
    The script above automates matching the client resolution. The feature you just enabled will swap the refresh rate to 30Hz if you have HDR  enabled, which is required to stream at 10-bit color as mentioned earlier.
 
 
-   **NOTE**: Don't be discouraged by the low refresh rate, you'll still be able to stream at 120fps or higher. Refer to the [Bypassing the 30hz limit](#bypassing-the-30hz-refresh-rate-limit) section mentioned earlier in this guide for more information on how to do that.
+   **NOTE**: Don't be discouraged by the low refresh rate, you'll still be able to stream at 120fps or higher. Refer to the [Bypassing the 30hz limit](#bypassing-the-30hz-refresh-rate-limit) section coming up soon in this guide for more information on how to do that.
 
 #### Borderless Windowed Mode
 To get the most out of games, run them in borderless windowed mode. This mode inherits the resolution from the desktop, and I offer scripts to automate this for a seamless experience. 
@@ -164,15 +164,17 @@ Windows 11 includes a feature that allows most games to run in borderless window
 - Using tools like SpecialK can help force games into borderless windowed mode, but it may be flagged as a hack tool in multiplayer games and is less effective than Windows 11's built-in feature.
 - As a last resort, use the IDDSample Driver for high-resolution streaming, but it is known for performance issues and is not recommended.
 
-
 ### Configuring Sunshine for Dummy Plugs
+
+It is recommended to use the scripts below because Sunshine often encounters issues when streaming on a specific display. The most common problem is no video received from the host due to various glitches in Windows that cause display names to change. Downloading the [recommended script](#monitor-swap) mentioned below will resolve this issue. Ensure you've deleted any configuration instructing Sunshine to stream on a specific monitor to prevent this issue from occurring.
+
+This setting is configured in the Sunshine Web UI on the Configuration -> Audio/Video tab. Ensure the Output Name field is left blank.
 
 #### Recommended Scripts
 
 ##### Monitor Swap
-While Sunshine supports the capability of selecting a display for streaming setup, it is generally not recommended to use this feature due to known issues with how Windows manages display names. Specifically, Sunshine attempts to match the display by name, but these names frequently change due to Windows glitches, causing instability. This results in Sunshine attempting to set up streaming on a display that has been renamed, ultimately leading to streaming failures.
 
-The script functions by essentially disabling all monitors, except for the dummy plug. This will force the operating system to move all programs to the dummy plugs screen, and once the monitors have been restored when you end the stream, they will snap back at the exact same spots they where prior to streaming, so you won't have to worry about moving things around.
+The script functions by disabling all monitors except for the dummy plug. As mentioned previously, it is more stable in changing the display configuration because it utilizes monitor profiles instead of display names, which can change frequently. This forces the operating system to move all programs to the dummy plug's screen. After you end the stream and the monitors are restored, they will snap back to their original positions, eliminating the need to rearrange your windows.
 
 You can download it here: [Monitor Swap Automation Script](https://github.com/Nonary/MonitorSwapAutomation/releases/latest).
 
