@@ -42,10 +42,7 @@ These recommendations are based on availability in the United States. If you dis
 
 I generally do not recommend virtual solutions due to numerous issues encountered during extensive testing.
 
-**NOTICE**: As of July 2024, the latest Windows 11 updates have fixed the vast majority of performance problems with IDDSampleDriver. If you have Windows 11 and have the capability to disable your iGPU via Device Manager or BIOS, then it is recommended to try virtual displays instead of a physical dummy plug. You can install the virtual display driver from [this GitHub repository](https://github.com/itsmikethetech/Virtual-Display-Driver).
-
-There have been mixed reports regarding the effectiveness of the virtual driver. Some users report it works perfectly, while others (including myself) do not have a perfect experience. However, there is little to no loss in at least trying the virtual display first. If it doesn't work, then I would suggest getting a hardware dummy plug. If you're a perfectionist and want the most stable streaming possible, don't even bother with the virtual drivers.
-
+**NOTICE**: As of July 2024, the latest Windows 11 updates have fixed the vast majority of performance problems with IDDSampleDriver. If you have Windows 11 and have the capability to disable your iGPU via Device Manager or BIOS, then it is recommended to use virtual displays instead of a physical dummy plug. You can install it via https://github.com/itsmikethetech/Virtual-Display-Driver
 
 #### Perks of Using IDD Sample Driver
 
@@ -61,9 +58,10 @@ There have been mixed reports regarding the effectiveness of the virtual driver.
 #### Problems with IDD Sample Driver
 
 1. **Glitchy HDR**: HDR functionality can be unstable, often causing colors to appear overblown. This issue usually requires turning HDR off and on again to resolve.
-2. **Judder**: Games may experience unexpected smoothness issues, such as noticeable frame drops when panning the camera. These issues are often incorrectly reported as network-related. This behavior is more pronounced at 4K, though it occurs less frequently at 1080p or 1440p due to limitations with the virtual screen's capturing API in Windows. The July 2024 updates in Windows 11 made this issue much less frequent, but it still happens for some setups. 
+2. ~~**Judder**: Games may experience unexpected smoothness issues, such as noticeable frame drops when panning the camera. These issues are often incorrectly reported as network-related. This behavior is more pronounced at 4K, though it occurs less frequently at 1080p or 1440p due to limitations with the virtual screen's capturing API in Windows.~~
+ This issue has been fixed as of July 2024 Windows 11 updates.
 3. **Issues with Hybrid or Dual GPU Setups**: In systems with multiple GPUs, the IDD Sample Driver may initially function well but can later default to using the integrated GPU (iGPU) or the secondary GPU, disrupting streaming. This issue often requires physical access to the computer to resolve, such as disabling the iGPU through the BIOS or Device Manager—an impractical solution for many gaming laptops without a MUX switch.
-4. **Poor Performance at Higher Resolutions**: Similar to the judder described, performance issues are more severe at higher resolutions, with some games suffering more than others. The July 2024 updates in Windows 11 improved performance in this regard, but it has not yet been totally resolved.
+4. ~~**Poor Performance at Higher Resolutions**: Similar to the judder described, performance issues are more severe at higher resolutions, with some games suffering more than others.~~ This also was fixed in July 2024 Windows 11 updates.
 
 **Note**: If you choose to use the IDD Sample Driver, it's crucial to manually add a 3840x2160 resolution to the EDID using a Custom Resolution Utility. The default EDID typically only includes 3840x1080, which can restrict some games to this lower resolution despite higher options being available in Windows settings.
 
