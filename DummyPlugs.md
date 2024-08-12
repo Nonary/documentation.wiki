@@ -40,9 +40,11 @@ These recommendations are based on availability in the United States. If you dis
 
 ### What about virtual solutions?
 
-I generally do not recommend virtual solutions due to numerous issues encountered during extensive testing.
+I do not recommend virtual display solutions for Windows 10 users, but for Windows 11 it is recommended you read the pros and cons and try it first. You have nothing to lose by trying, if it doesn’t work out, proceed to buy a hardware dummy plug instead.
 
-**NOTICE**: As of July 2024, the latest Windows 11 updates have fixed the vast majority of performance problems with IDDSampleDriver. If you have Windows 11 and have the capability to disable your iGPU via Device Manager or BIOS, then it is recommended to use virtual displays instead of a physical dummy plug. You can install it via https://github.com/itsmikethetech/Virtual-Display-Driver
+Thanks to the July 2024 Windows updates, the vast majority of performance problems with IDDSampleDriver have been fixed. If you have Windows 11 and have the capability to disable your iGPU via Device Manager or BIOS, then it is recommended to use virtual displays instead of a physical dummy plug. You can install it via https://github.com/itsmikethetech/Virtual-Display-Driver
+
+If you can’t disable your iGPU, a fix will be merged into Sunshine within the coming weeks to allow those machines to work with the driver as well!
 
 #### Perks of Using IDD Sample Driver
 
@@ -51,22 +53,25 @@ I generally do not recommend virtual solutions due to numerous issues encountere
 
 2. **Cost-Effective**: The IDD Sample Driver is free to try, involving no initial expenses. It requires the same setup as a dummy plug, specifically Windows 11, to function optimally. Without Windows 11, your experience will be limited to 1080p at 60Hz due to performance limitations.
 
-3. **Acceptable Performance**: If you are not overly concerned with achieving a completely "buttery smooth" streaming experience, you might tolerate occasional minor blips. A hardware solution will always be the best experience, but a virtual one will get you 95% there.
+3. **Near Identical Performance**: With exception to exclusive fullscreen games, IDD Sample Driver is identical to a hardware solution. The only thing holding it back now are issues that can be worked around and that exclusive fullscreen may cause problems on higher resolutions. Hardware will always be the best experience, but a virtual one will get you 99% there for the vast majority of games.
 
 4. **Easy to Trial**: The IDD Sample Driver can be easily removed after testing, allowing you to try it without long-term commitment. 
 
 #### Problems with IDD Sample Driver
 
-1. **Glitchy HDR**: HDR functionality can be unstable, often causing colors to appear overblown. This issue usually requires turning HDR off and on again to resolve.
+1. **Glitchy HDR**: HDR functionality can be unstable, often causing colors to appear overblown. This issue usually requires turning HDR off and on again to resolve. Easily worked around by installing the [AutoHDR script](#hdr-toggler). In the settings.json file, turn on the IddSampleDriver fix setting by setting it to ‘true’. 
 2. ~~**Judder**: Games may experience unexpected smoothness issues, such as noticeable frame drops when panning the camera. These issues are often incorrectly reported as network-related. This behavior is more pronounced at 4K, though it occurs less frequently at 1080p or 1440p due to limitations with the virtual screen's capturing API in Windows.~~
  This issue has been fixed as of July 2024 Windows 11 updates.
 3. ~~**Issues with Hybrid or Dual GPU Setups**: In systems with multiple GPUs, the IDD Sample Driver may initially function well but can later default to using the integrated GPU (iGPU) or the secondary GPU, disrupting streaming. This issue often requires physical access to the computer to resolve, such as disabling the iGPU through the BIOS or Device Manager—an impractical solution for many gaming laptops without a MUX switch.~~ Will be fixed once https://github.com/LizardByte/Sunshine/pull/3002 is added to the next release of Sunshine.
 4. ~~**Poor Performance at Higher Resolutions**: Similar to the judder described, performance issues are more severe at higher resolutions, with some games suffering more than others.~~ This also was fixed in July 2024 Windows 11 updates.
+5. **Poor Performance in Exclusive Fullscreen**: It will often lock at 45fps or lower when trying to stream a game that is using exclusive fullscreen. However, the impact of this issue is minor if on Windows 11 thanks to this feature: [Optimize Windowed Mode](https://www.elevenforum.com/t/turn-on-or-off-optimizations-for-windowed-games-in-windows-11.4943/#One)
 
 **Note**: If you choose to use the IDD Sample Driver, it's crucial to manually add a 3840x2160 resolution to the EDID using a Custom Resolution Utility. The default EDID typically only includes 3840x1080, which can restrict some games to this lower resolution despite higher options being available in Windows settings.
 
 
 ### Why do you recommend dummy plugs over virtual ones?
+
+I currently recommend virtual displays for users that have Windows 10, otherwise I recommend you to try it first before proceeding to buy a hardware dummy plug if it didn’t work out for you.
 
 Dummy plugs offer a seamless streaming experience once properly set up, significantly reducing odd behaviors and performance issues that are often seen with virtual solutions. For users who are particularly sensitive to inconsistencies in display smoothness, such as judder, dummy plugs provide a superior experience that closely mimics local gameplay, ensuring an almost perfect replication of the intended visual performance.
 
@@ -81,7 +86,7 @@ Dummy plugs offer a seamless streaming experience once properly set up, signific
 
 2. **Workarounds required**: Most dummy plugs do not support HDR by default. Windows does not permit enabling HDR unless the display's hardware EDID information supports HDR. This issue can be circumvented by flashing the EDID directly to the dummy plug.
 
-Note: Virtual screens also struggle with high resolutions, frame rates, and bit depth but can still provide an acceptable experience. However, for optimal performance, using a dummy plug is recommended despite its limitations, as most games function adequately.
+Note: Virtual screens on Windows 11 computers offer a near perfect experience, provided that the game is running in borderless windowed mode. Using a dummy plug however, while has some limitations, will function without any flaws with HDR or exclusive fullscreen.
 
 ### Configuration
 
