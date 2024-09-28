@@ -15,7 +15,7 @@ Welcome to the central hub for recommendations on dummy plugs. This guide covers
     - [Enabling 10-bit Color at High Resolutions](#enabling-10-bit-color-on-dummy-plugs-at-high-resolutions)
     - [Borderless Windowed Mode](#borderless-windowed-mode)
     - [Bypassing the 30Hz Refresh Rate Limit](#bypassing-the-30hz-refresh-rate-limit)
-    - [Hybrid GPU Configuration Workarounds](#hybrid-gpu-configuration-workarounds)
+    - [Important Laptop Configuration](#important-laptop-configuration)
 8. [Configuring Sunshine for Dummy Plugs](#configuring-sunshine-for-dummy-plugs)
     - [Recommended Scripts](#recommended-scripts)
 9. [Troubleshooting](#troubleshooting)
@@ -258,7 +258,7 @@ If your dummy plug is limited to 4K 30Hz for 10-bit HDR, you might worry that ga
 
 ---
 
-### Hybrid GPU Configuration Workarounds
+### Important Laptop Configuration
 
 There are known issues with using Sunshine on laptop computers, particularly those that have both integrated graphics and a dedicated graphics card. The problem with this setup is that depending on what the OS selects as the priority GPU for the display, you may either be forced to use the iGPU encoder (which is significantly slower than the dGPU) or encounter streaming breaks due to limitations in the Windows API when capturing the screen with a mixed GPU configuration.
 
