@@ -262,10 +262,8 @@ If your dummy plug is limited to 4K 30Hz for 10-bit HDR, you might worry that ga
 
 There are known issues with using Sunshine on laptop computers, particularly those that have both integrated graphics and a dedicated graphics card. The problem with this setup is that depending on what the OS selects as the priority GPU for the display, you may either be forced to use the iGPU encoder (which is significantly slower than the dGPU) or encounter streaming breaks due to limitations in the Windows API when capturing the screen with a mixed GPU configuration.
 
-**Summary:**
-There is no easy fix for this, but if you are a laptop user and want to ensure that you are always streaming with your dedicated graphics card and prevent Sunshine from breaking, you should visit this page for more information on how to fix it:
 
-[Duplicate Output Fail Fix](https://github.com/Nonary/DuplicateOutputFailFix)
+There is no easy fix for this, but if you are a laptop user and want to ensure that you are always streaming with your dedicated graphics card and prevent Sunshine from breaking, you should visit this page for more information on how to fix it: [Laptop Only Required Fix (Desktop users do not need)](https://github.com/Nonary/DuplicateOutputFailFix)
 
 Fixing Sunshine itself for this issue is very difficult and would require a significant refactor of most of Sunshine's code, making it unlikely to be resolved. Fortunately, with the provided workarounds, the impact of this issue is mitigated once you have installed them.
 
@@ -305,7 +303,7 @@ To ensure stable streaming with Sunshine, it's recommended to use specific scrip
 
 #### 4. RTSS Limiter
 
-- **Function:** Disables VSync and applies a global frame rate limit to match the stream's requested framerate, preventing microstuttering.
+- **Function:** Applies a global frame rate limit to match the stream's requested framerate, useful for preventing microstuttering since it is recommended to disable VSYNC.
 - **Download:** [RTSS Limiter](https://github.com/Nonary/RTSSLimiter/releases/latest)
 
 **Note:** These scripts enhance the stability and performance of your streaming setup by automating essential configuration tasks.
