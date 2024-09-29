@@ -1,15 +1,22 @@
 # Dummy Plug Guide: Enabling HDR in Windows
 
-Welcome to the central hub for recommendations on dummy plugs. This guide covers their uses, advantages over virtual solutions, and provides detailed instructions for modifying EDID and hardware settings to enable HDR in Windows. Whether you're setting up for gaming, streaming, or multi-monitor configurations, this guide will help you achieve a seamless and high-quality display experience.
+Welcome to the central hub for recommendations on dummy plugs and virtual display solutions. This guide covers their uses, advantages, and provides detailed instructions for modifying EDID and hardware settings to enable HDR in Windows. Whether you're setting up for gaming, streaming, or multi-monitor configurations, this guide will help you achieve a seamless and high-quality display experience.
 
 ## Table of Contents
 
 1. [Introduction](#introduction)
-2. [Recommended Dummy Plugs](#recommended-dummy-plugs)
-3. [Benefits of Dummy Plugs](#benefits-of-dummy-plugs)
-4. [Drawbacks of Dummy Plugs](#drawbacks-of-dummy-plugs)
-5. [Virtual Display Solutions](#virtual-display-solutions)
+2. [Virtual Display Solutions](#virtual-display-solutions)
+    - [Recommendations by Windows Version](#recommendations-by-windows-version)
+    - [Advantages of Virtual Solutions on Windows 11](#advantages-of-virtual-solutions-on-windows-11)
+    - [Perks of Using IDD Sample Driver](#perks-of-using-idd-sample-driver)
+    - [Problems with IDD Sample Driver](#problems-with-idd-sample-driver)
+3. [Recommended Dummy Plugs](#recommended-dummy-plugs)
+4. [Benefits of Dummy Plugs](#benefits-of-dummy-plugs)
+    - [Top-Level Perks (Virtual or Hardware)](#top-level-perks-virtual-or-hardware)
+5. [Drawbacks of Dummy Plugs](#drawbacks-of-dummy-plugs)
 6. [Why Choose Dummy Plugs Over Virtual Solutions?](#why-choose-dummy-plugs-over-virtual-solutions)
+    - [Benefits of Dummy Plugs Compared to Virtual Screens](#benefits-of-dummy-plugs-compared-to-virtual-screens)
+    - [Drawbacks of Dummy Plugs Compared to Virtual Screens](#drawbacks-of-dummy-plugs-compared-to-virtual-screens)
 7. [Configuration](#configuration)
     - [Enabling HDR Support](#enabling-hdr-support-on-displayporthdmi-dummy-plugs)
     - [Enabling 10-bit Color at High Resolutions](#enabling-10-bit-color-on-dummy-plugs-at-high-resolutions)
@@ -24,15 +31,69 @@ Welcome to the central hub for recommendations on dummy plugs. This guide covers
 
 ## Introduction
 
-This guide provides comprehensive recommendations and instructions for using dummy plugs to enable HDR in Windows. It covers the benefits of dummy plugs over virtual solutions, lists compatible products, and offers step-by-step guidance for configuring your system to achieve optimal display performance.
+This guide provides comprehensive recommendations and instructions for using both virtual display solutions and dummy plugs to enable HDR in Windows. It covers the benefits of each approach, lists compatible products, and offers step-by-step guidance for configuring your system to achieve optimal display performance.
 
-**Note:** While most HDMI 2.0 and DisplayPort dummy plugs are compatible, modifying the EDID directly on the hardware depends on the manufacturer's preferences. If your dummy plug is EDID-write locked, your options are limited to purchasing a different model or, with sufficient expertise, potentially modifying the hardware yourself. This guide does not support hardware modifications.
+**Note:** While most HDMI 2.0 and DisplayPort dummy plugs are compatible, modifying the EDID directly on the hardware depends on the manufacturer's specifications. If your dummy plug is EDID write-locked, your options are limited to purchasing a different model or, with sufficient expertise, potentially modifying the hardware yourself. This guide does not support hardware modifications.
+
+---
+
+## Virtual Display Solutions
+
+Before opting for hardware dummy plugs, consider using virtual display solutions, especially if you're running Windows 11. Virtual solutions can offer a cost-effective and flexible alternative to hardware-based methods.
+
+### Recommendations by Windows Version
+
+- **Windows 10 Users:**
+  - Virtual display solutions are **not recommended** due to compatibility and performance limitations.
+  
+- **Windows 11 Users:**
+  - **Recommended:** Try virtual display solutions first. If they do not meet your needs, then consider purchasing a hardware dummy plug.
+
+### Advantages of Virtual Solutions on Windows 11
+
+Thanks to the July 2024 Windows updates, most performance problems with the **IDDSampleDriver** have been resolved. If you are using **Windows 11** and have installed the latest pre-release of **Sunshine**, virtual displays are now recommended over physical dummy plugs. You can install the virtual display driver from the **Virtual Display Driver**.
+
+#### Why Use the Latest Pre-release of Sunshine?
+
+The latest pre-release of Sunshine is recommended because it includes crucial bug fixes for users with both an **iGPU** and a **dedicated GPU**. Previously, this hardware combination could cause the **IDDSampleDriver** to break. This issue has been resolved as long as you have installed the latest pre-release from the official Sunshine repository:  
+[Sunshine Releases](https://github.com/LizardByte/Sunshine/releases)
+
+#### Note:
+- If your computer does **not** have an iGPU, you do **not** need the latest pre-release of Sunshine.
+- Alternatively, you can **disable** your iGPU if you'd prefer not to use the latest pre-release of Sunshine.
+
+#### Perks of Using IDD Sample Driver
+
+1. **Full Support for Most Resolutions and Bit Depths**
+   - The IDD Sample Driver supports high resolutions and high frame rates at maximum bit depth with minimal limitations.
+   - **Note:** While dummy plugs have inherent limitations (e.g., not supporting 4K at 120fps or 10-bit HDR at 4K 60Hz), this guide offers effective workarounds to achieve a **4K 120Hz 10-bit HDR experience** for most games.
+
+2. **Cost-Effective**
+   - The IDD Sample Driver is free to try and requires no initial expenses. It functions optimally with Windows 11 but is limited to 1080p at 60Hz on earlier versions.
+
+3. **Near Identical Performance**
+   - Except for exclusive fullscreen games, the IDD Sample Driver performs similarly to a hardware solution. While hardware offers the best experience, virtual solutions achieve 99% of the performance for most games.
+
+4. **Easy to Trial**
+   - The IDD Sample Driver can be easily removed after testing, allowing you to try it without a long-term commitment.
+
+#### Problems with IDD Sample Driver
+
+1. **Glitchy HDR**
+   - HDR functionality can be unstable, often causing colors to appear overblown. This can be resolved by toggling HDR off and on again or by installing the [AutoHDR script](#autohdr-script) and enabling the IddSampleDriver fix option in the settings.json file.
+
+2. **Poor Performance in Exclusive Fullscreen**
+   - Streaming games in exclusive fullscreen may lock at 45fps or lower. However, on Windows 11, the [Optimize Windowed Mode](https://www.elevenforum.com/t/turn-on-or-off-optimizations-for-windowed-games-in-windows-11.4943/#One) feature mitigates this issue.
+
+**Note:** Other previously reported issues, such as judder and poor performance at higher resolutions, have been fixed as of the July 2024 Windows 11 updates.
+
+**Important:** If using the IDD Sample Driver, manually add a 3840x2160 resolution to the EDID using the Custom Resolution Utility (CRU). The default EDID typically includes only 3840x1080, which may restrict some games to this lower resolution despite higher options available in Windows settings.
 
 ---
 
 ## Recommended Dummy Plugs
 
-Based on extensive personal testing, the following dummy plugs are **not EDID write-locked**, allowing modifications to enable HDR even if not explicitly advertised:
+If virtual display solutions do not meet your requirements, hardware dummy plugs are a reliable alternative. Based on extensive personal testing, the following dummy plugs are **not EDID write-locked**, allowing modifications to enable HDR even if not explicitly advertised:
 
 1. **HDMI Dummy Plug**
    - Available on Amazon: [HDMI Dummy Plug](https://www.amazon.com/dp/B0C175VX1B)
@@ -40,7 +101,7 @@ Based on extensive personal testing, the following dummy plugs are **not EDID wr
 2. **DisplayPort Dummy Plug**
    - Available on Amazon: [DisplayPort Dummy Plug](https://www.amazon.com/dp/B082J671N2)
 
-These recommendations are specific to availability in the United States. If you find a more cost-effective dummy plug in your region that is also not EDID write-locked, please inform me so I can update this guide accordingly.
+*These recommendations are specific to availability in the United States. If you find a more cost-effective dummy plug in your region that is also not EDID write-locked, please inform me so I can update this guide accordingly.*
 
 ---
 
@@ -72,53 +133,6 @@ These recommendations are specific to availability in the United States. If you 
 
 3. **Monitor Restoration Challenges**
    - The Windows API makes it difficult to restore monitor profiles after unexpected reboots or crashes. Manual adjustments using the Windows+P shortcut may be necessary. Enabling automatic login can mitigate these issues but may reduce security.
-
----
-
-## Virtual Display Solutions
-
-### Recommendations by Windows Version
-
-- **Windows 10 Users:**
-  - Virtual display solutions are **not recommended**.
-
-- **Windows 11 Users:**
-  - Consider trying virtual display solutions first. If they do not meet your needs, proceed to purchase a hardware dummy plug.
-
-### Advantages of Virtual Solutions on Windows 11
-
-Thanks to the July 2024 Windows updates, most performance problems with the IDDSampleDriver have been resolved. If you are using Windows 11 and have installed the latest pre-release of Sunshine, virtual displays are recommended over physical dummy plugs. You can install the virtual display driver from [Virtual Display Driver](https://github.com/itsmikethetech/Virtual-Display-Driver).
-
-The reason why the latest pre-release of Sunshine is recommended is because it contains bug fixes for users who have an iGPU and GPU which caused IDDSampleDriver to break, this is no longer an issue provided you have installed the latest pre-release of Sunshine from https://github.com/LizardByte/Sunshine/releases 
-
-Note: You don’t need the latest pre-release of Sunshine if you have a computer that does not have an iGPU, and you can also disable your iGPU as a workaround if you rather not use the latest pre-release of Sunshine as well if you choose to do so.
-
-#### Perks of Using IDD Sample Driver
-
-1. **Full Support for Most Resolutions and Bit Depths**
-   - The IDD Sample Driver supports high resolutions and high frame rates at maximum bit depth with minimal limitations.
-   - **Note:** While dummy plugs have inherent limitations (e.g., not supporting 4K at 120fps or 10-bit HDR at 4K 60Hz), this guide offers effective workarounds to achieve a **4K 120Hz 10-bit HDR experience** for most games.
-
-2. **Cost-Effective**
-   - The IDD Sample Driver is free to try and requires no initial expenses. It functions optimally with Windows 11 but is limited to 1080p at 60Hz on earlier versions.
-
-3. **Near Identical Performance**
-   - Except for exclusive fullscreen games, the IDD Sample Driver performs similarly to a hardware solution. While hardware offers the best experience, virtual solutions achieve 99% of the performance for most games.
-
-4. **Easy to Trial**
-   - The IDD Sample Driver can be easily removed after testing, allowing you to try it without a long-term commitment.
-
-#### Problems with IDD Sample Driver
-
-1. **Glitchy HDR**
-   - HDR functionality can be unstable, often causing colors to appear overblown. This can be resolved by toggling HDR off and on again or by installing the [AutoHDR script](#autohdr-script).
-
-2. **Poor Performance in Exclusive Fullscreen**
-   - Streaming games in exclusive fullscreen may lock at 45fps or lower. However, on Windows 11, the [Optimize Windowed Mode](https://www.elevenforum.com/t/turn-on-or-off-optimizations-for-windowed-games-in-windows-11.4943/#One) feature mitigates this issue.
-
-**Note:** Other previously reported issues, such as judder and poor performance at higher resolutions, have been fixed as of the July 2024 Windows 11 updates.
-
-**Important:** If using the IDD Sample Driver, manually add a 3840x2160 resolution to the EDID using the Custom Resolution Utility (CRU). The default EDID typically includes only 3840x1080, which may restrict some games to this lower resolution despite higher options available in Windows settings.
 
 ---
 
@@ -194,19 +208,19 @@ To stream at 10-bit color depth on Moonlight, ensure the HDR setting is enabled 
 
 **TIP:** If you've already downloaded the recommended EDID files from the [Enabling HDR Support](#enabling-hdr-support-on-displayporthdmi-dummy-plugs) section, you can skip the first three steps below.
 
-1. **Create a New Resolution in CRU**
+4. **Create a New Resolution in CRU**
    - Open CRU (Custom Resolution Utility).
    - Create a new resolution through detailed resolutions or the TV Resolutions data block (e.g., add 4K30Hz).
    - Save and apply the settings using `reset-64.exe`.
 
-2. **Update Colimetry Block**
+5. **Update Colimetry Block**
    - Ensure all BT.2020 options are checked.
 
-3. **Update HDMI Blocks**
+6. **Update HDMI Blocks**
    - For each HDMI block, enable all color options under color formats.
    - For the HDMI 2.1 block, enable all options under YCbCr deep color and Display Stream Compression.
 
-4. **Configure the Dummy Plug**
+7. **Configure the Dummy Plug**
    - Set the dummy plug as an extended screen.
    - Open the NVIDIA Control Panel and adjust the resolution to 1080p, selecting the dummy plug monitor.
    - **IMPORTANT:** Set the color settings to 12-bit color for HDMI dummy plugs or 10-bit color for DisplayPort plugs.
@@ -216,7 +230,7 @@ To stream at 10-bit color depth on Moonlight, ensure the HDR setting is enabled 
 
    **Note:** Streaming and having 10 or 12-bit color yield no quality difference since Sunshine encodes at a maximum of 10 bits. The choice between 12-bit or 10-bit is due to HDMI dummy plugs not functioning well with 10-bit at 4K 30Hz.
 
-5. **Download and Configure Resolution Matcher**
+8. **Download and Configure Resolution Matcher**
    - Download the [Resolution Matcher v3.0](https://github.com/Nonary/ResolutionAutomation/releases/v3.0).
    - In the `force10BitDepthOnUnsupportedDevices` section, set `enabled` to `true`.
 
@@ -264,7 +278,6 @@ If your dummy plug is limited to 4K 30Hz for 10-bit HDR, you might worry that ga
 
 There are known issues with using Sunshine on laptop computers, particularly those that have both integrated graphics and a dedicated graphics card. The problem with this setup is that depending on what the OS selects as the priority GPU for the display, you may either be forced to use the iGPU encoder (which is significantly slower than the dGPU) or encounter streaming breaks due to limitations in the Windows API when capturing the screen with a mixed GPU configuration.
 
-
 There is no easy fix for this, but if you are a laptop user and want to ensure that you are always streaming with your dedicated graphics card and prevent Sunshine from breaking, you should visit this page for more information on how to fix it: [Laptop Only Required Fix (Desktop users do not need)](https://github.com/Nonary/DuplicateOutputFailFix)
 
 Fixing Sunshine itself for this issue is very difficult and would require a significant refactor of most of Sunshine's code, making it unlikely to be resolved. Fortunately, with the provided workarounds, the impact of this issue is mitigated once you have installed them.
@@ -305,7 +318,7 @@ To ensure stable streaming with Sunshine, it's recommended to use specific scrip
 
 #### 4. RTSS Limiter
 
-- **Function:** Applies a global frame rate limit to match the stream's requested framerate, useful for preventing microstuttering since it is recommended to disable VSYNC.
+- **Function:** Applies a global frame rate limit to match the stream's requested framerate, useful for preventing microstuttering since it is recommended to disable VSync.
 - **Download:** [RTSS Limiter](https://github.com/Nonary/RTSSLimiter/releases/latest)
 
 **Note:** These scripts enhance the stability and performance of your streaming setup by automating essential configuration tasks.
@@ -324,6 +337,4 @@ If you encounter issues with enabling HDR after successfully flashing the EDID, 
 3. **Run `restart64.exe` from CRU**
    - **Optional:** Restore the backed-up EDID if necessary. **Do not restore the dummy plug EDID**; it should read directly from the hardware EDID instead.
 
-
 ---
-
