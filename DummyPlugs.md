@@ -87,9 +87,11 @@ These recommendations are specific to availability in the United States. If you 
 
 ### Advantages of Virtual Solutions on Windows 11
 
-Thanks to the July 2024 Windows updates, most performance problems with the IDDSampleDriver have been resolved. If you are using Windows 11 and can disable your integrated GPU (iGPU) via Device Manager or BIOS, virtual displays are recommended over physical dummy plugs. You can install the virtual display driver from [Virtual Display Driver](https://github.com/itsmikethetech/Virtual-Display-Driver).
+Thanks to the July 2024 Windows updates, most performance problems with the IDDSampleDriver have been resolved. If you are using Windows 11 and have installed the latest pre-release of Sunshine, virtual displays are recommended over physical dummy plugs. You can install the virtual display driver from [Virtual Display Driver](https://github.com/itsmikethetech/Virtual-Display-Driver).
 
-If you cannot disable your iGPU, a fix will be included in an upcoming Sunshine release, allowing these systems to work with the driver as well.
+The reason why the latest pre-release of Sunshine is recommended is because it contains bug fixes for users who have an iGPU and GPU which caused IDDSampleDriver to break, this is no longer an issue provided you have installed the latest pre-release of Sunshine from https://github.com/LizardByte/Sunshine/releases 
+
+Note: You don’t need the latest pre-release of Sunshine if you have a computer that does not have an iGPU, and you can also disable your iGPU as a workaround if you rather not use the latest pre-release of Sunshine as well if you choose to do so.
 
 #### Perks of Using IDD Sample Driver
 
