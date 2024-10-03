@@ -51,7 +51,7 @@ Before opting for hardware dummy plugs, consider using virtual display solutions
 
 ### Advantages of Virtual Solutions on Windows 11
 
-Thanks to the July 2024 Windows updates, most performance problems with the **IDDSampleDriver** have been resolved. If you are using **Windows 11** and have installed the latest pre-release of **Sunshine**, virtual displays are now recommended over physical dummy plugs. You can install the virtual display driver from the **Virtual Display Driver**.
+Thanks to the July 2024 Windows updates, most performance problems with the **IDDSampleDriver** have been resolved. If you are using **Windows 11** and have installed the latest pre-release of **Sunshine**, virtual displays are now recommended over physical dummy plugs. You can install the virtual display driver from the [Virtual Display Driver Download Page](https://github.com/itsmikethetech/Virtual-Display-Driver/releases/tag/24.9.11). You can find the instructions on how to install it on the [repository page](https://github.com/itsmikethetech/Virtual-Display-Driver)
 
 #### Why Use the Latest Pre-release of Sunshine?
 
