@@ -22,7 +22,7 @@ Welcome to the central hub for recommendations on dummy plugs and virtual displa
     - [Enabling 10-bit Color at High Resolutions](#enabling-10-bit-color-on-dummy-plugs-at-high-resolutions)
     - [Borderless Windowed Mode](#borderless-windowed-mode)
     - [Bypassing the 30Hz Refresh Rate Limit](#bypassing-the-30hz-refresh-rate-limit)
-    - [Important Laptop Configuration](#important-laptop-configuration)
+    - [Important Laptop Configuration (for Virtual Displays)](#important-laptop-configuration-for-virtual-displays)
 8. [Configuring Sunshine for Dummy Plugs](#configuring-sunshine-for-dummy-plugs)
     - [Recommended Scripts](#recommended-scripts)
 9. [Troubleshooting](#troubleshooting)
