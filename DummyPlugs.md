@@ -274,13 +274,14 @@ If your dummy plug is limited to 4K 30Hz for 10-bit HDR, you might worry that ga
 
 ---
 
-### Important Laptop Configuration
+### Important Laptop Configuration for Virtual Displays
 
-There are known issues with using Sunshine on laptop computers, particularly those that have both integrated graphics and a dedicated graphics card. The problem with this setup is that depending on what the OS selects as the priority GPU for the display, you may either be forced to use the iGPU encoder (which is significantly slower than the dGPU) or encounter streaming breaks due to limitations in the Windows API when capturing the screen with a mixed GPU configuration.
+The latest VDD release will break Sunshine because it is setup to attach to the dGPU, however this causes problems because currently, it is not possible to use DXGI with "Microsoft Hybrid Graphics", which is what most laptops use.
 
-There is no easy fix for this, but if you are a laptop user and want to ensure that you are always streaming with your dedicated graphics card and prevent Sunshine from breaking, you should visit this page for more information on how to fix it: [Laptop Only Required Fix (Desktop users do not need)](https://github.com/Nonary/DuplicateOutputFailFix)
+This is fixed if Sunshine uses Windows Game Capture instead, but the current implementation of Windows Game Capture on Sunshine is still using DXGI.
 
-Fixing Sunshine itself for this issue is very difficult and would require a significant refactor of most of Sunshine's code, making it unlikely to be resolved. Fortunately, with the provided workarounds, the impact of this issue is mitigated once you have installed them.
+
+You'll need to configure the vdd_settings.xml to your iGPU adapter name, or install an older version of IDDSampleDriver until further notice.
 
 ---
 
