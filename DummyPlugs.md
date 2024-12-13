@@ -231,7 +231,7 @@ To stream at 10-bit color depth on Moonlight, ensure the HDR setting is enabled 
    **Note:** Streaming and having 10 or 12-bit color yield no quality difference since Sunshine encodes at a maximum of 10 bits. The choice between 12-bit or 10-bit is due to HDMI dummy plugs not functioning well with 10-bit at 4K 30Hz.
 
 8. **Download and Configure Resolution Matcher**
-   - Download the [Resolution Matcher v3.0](https://github.com/Nonary/ResolutionAutomation/releases/v3.0).
+   - Download the [Resolution Matcher](https://github.com/Nonary/ResolutionAutomation/releases/latest).
    - In the `force10BitDepthOnUnsupportedDevices` section, set `enabled` to `true`.
 
    This script automates matching the client resolution and swaps the refresh rate to 30Hz when HDR is enabled, which is necessary for streaming at 10-bit color.
