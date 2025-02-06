@@ -54,14 +54,6 @@ Before opting for hardware dummy plugs, consider using virtual display solutions
 
 Thanks to the July 2024 Windows updates, most performance problems with the **IDDSampleDriver** have been resolved. If you are using **Windows 11** and have installed the latest pre-release of **Sunshine**, virtual displays are now recommended over physical dummy plugs. You can install the virtual display driver from the [Virtual Display Driver Download Page](https://github.com/VirtualDisplay/Virtual-Display-Driver/releases/latest). You can find the instructions on how to install it on the [repository page](https://github.com/itsmikethetech/Virtual-Display-Driver)
 
-#### Why Use the Latest Pre-release of Sunshine?
-
-The latest pre-release of Sunshine is recommended because it includes crucial bug fixes for users with both an **iGPU** and a **dedicated GPU**. Previously, this hardware combination could cause the **IDDSampleDriver** to break. This issue has been resolved as long as you have installed the latest pre-release from the official Sunshine repository:  
-[Sunshine Releases](https://github.com/LizardByte/Sunshine/releases)
-
-#### Note:
-- If your computer does **not** have an iGPU, you do **not** need the latest pre-release of Sunshine.
-- Alternatively, you can **disable** your iGPU if you'd prefer not to use the latest pre-release of Sunshine.
 
 #### Perks of Using IDD Sample Driver
 
@@ -276,7 +268,11 @@ If your dummy plug is limited to 4K 30Hz for 10-bit HDR, you might worry that ga
 ---
 ### Tips for GSYNC Users
 
-If your computer uses GSYNC and you follow Blur Busters’ advice—enabling VSYNC and setting a negative frame limit of about 3 frames—you might encounter issues with smooth streaming. For streaming, it's best to disable VSYNC and cap the frame rate to match your stream. This creates a challenge because when gaming directly on your host, you want VSYNC and a negative frame limit enabled.
+If you use GSYNC and you follow Blur Busters’ advice—enabling VSYNC and setting a negative frame limit of about 3 frames—you will encounter issues with smooth streaming. 
+For streaming, it's best to disable VSYNC and cap the frame rate to match your stream.
+This creates a challenge because when gaming directly on your host, you want VSYNC and a negative frame limit enabled.
+
+NOTE: A dummy plug is required for this workaround, preferrably a virtual one. Refer to the other sections in this guide for assistance.
 
 Fortunately, you can work around this by following these steps:
 
@@ -284,7 +280,7 @@ Fortunately, you can work around this by following these steps:
    Enable both VSYNC and Ultra Low Latency Mode for all games.
 
 2. **Resolution Automation Script:**  
-   Install the script and update the `settings.json` file to use the highest available refresh rate.
+   Install the script and update the preferHighestRefreshRate `settings.json` and set it to true.
 
 3. **RTSS:**  
    Install and configure RTSS (available with MSI Afterburner) and add the RTSS limiter script. This ensures your game runs at the same frame rate as your stream, and RTSS generally performs better than most built-in game frame limiters.
