@@ -22,7 +22,8 @@ Welcome to the central hub for recommendations on dummy plugs and virtual displa
     - [Enabling 10-bit Color at High Resolutions](#enabling-10-bit-color-on-dummy-plugs-at-high-resolutions)
     - [Borderless Windowed Mode](#borderless-windowed-mode)
     - [Bypassing the 30Hz Refresh Rate Limit](#bypassing-the-30hz-refresh-rate-limit)
-    - [Important Laptop Configuration (for Virtual Displays)](#important-laptop-configuration-for-virtual-displays)
+    - [Important Laptop Configuration](#important-laptop-configuration)
+    - [GSYNC Host Configuration Recommendation](#tips-for-gsync-users)
 8. [Configuring Sunshine for Dummy Plugs](#configuring-sunshine-for-dummy-plugs)
     - [Recommended Scripts](#recommended-scripts)
 9. [Troubleshooting](#troubleshooting)
@@ -271,6 +272,27 @@ If your dummy plug is limited to 4K 30Hz for 10-bit HDR, you might worry that ga
 **Summary:**
 - **Windows 11:** Best support for bypassing the 30Hz limit using built-in features.
 - **Windows 10:** Requires additional tools and careful configuration to achieve similar results.
+
+---
+### Tips for GSYNC Users
+
+If your computer uses GSYNC and you follow Blur Busters’ advice—enabling VSYNC and setting a negative frame limit of about 3 frames—you might encounter issues with smooth streaming. For streaming, it's best to disable VSYNC and cap the frame rate to match your stream. This creates a challenge because when gaming directly on your host, you want VSYNC and a negative frame limit enabled.
+
+Fortunately, you can work around this by following these steps:
+
+1. **NVIDIA Control Panel:**  
+   Enable both VSYNC and Ultra Low Latency Mode for all games.
+
+2. **Resolution Automation Script:**  
+   Install the script and update the `settings.json` file to use the highest available refresh rate.
+
+3. **RTSS:**  
+   Install and configure RTSS (available with MSI Afterburner) and add the RTSS limiter script. This ensures your game runs at the same frame rate as your stream, and RTSS generally performs better than most built-in game frame limiters.
+
+**Why It Works:**  
+Ultra Low Latency Mode reduces frames for GSYNC, but it doesn't affect displays that aren’t GSYNC-enabled—such as a virtual dummy plug. By setting the Resolution Automation Script to use the highest refresh rate, you prevent VSYNC from activating (assuming your dummy plug supports a higher refresh rate than your stream, as virtual display drivers typically do).
+
+This configuration lets you use Blur Busters’ recommendations without compromising your streaming quality.
 
 ---
 
