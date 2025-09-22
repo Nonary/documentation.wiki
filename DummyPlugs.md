@@ -74,6 +74,7 @@ Thanks to the July 2024 Windows updates, most performance problems with the **ID
 
 1. **Glitchy HDR**
    - HDR functionality can be unstable, often causing colors to appear overblown. This can be resolved by toggling HDR off and on again or by installing the [AutoHDR script](#autohdr-script) and enabling the IddSampleDriver fix option in the settings.json file.
+   - Virtual Display solutions currently do not support Vulkan HDR.
 
 2. **Poor Performance in Exclusive Fullscreen**
    - Streaming games in exclusive fullscreen may lock at 45fps or lower. However, on Windows 11, the [Optimize Windowed Mode](https://www.elevenforum.com/t/turn-on-or-off-optimizations-for-windowed-games-in-windows-11.4943/#One) feature mitigates this issue.
@@ -96,6 +97,7 @@ If virtual display solutions do not meet your requirements, hardware dummy plugs
 
 *These recommendations are specific to availability in the United States. If you find a more cost-effective dummy plug in your region that is also not EDID write-locked, please inform me so I can update this guide accordingly.*
 
+If the links above are no longer sold, as long as you buy from the same company (FUERAN) it should be fine.
 ---
 
 ## Benefits of Dummy Plugs
@@ -126,6 +128,7 @@ If virtual display solutions do not meet your requirements, hardware dummy plugs
 
 3. **Monitor Restoration Challenges**
    - The Windows API makes it difficult to restore monitor profiles after unexpected reboots or crashes. Manual adjustments using the Windows+P shortcut may be necessary. Enabling automatic login can mitigate these issues but may reduce security.
+   - If you prefer not to enable automatic login, you may install Vibeshine which is a custom fork of Sunshine. Vibeshine has more advanced features than Sunshine does as is maintained by me. It has a lot of safeguards in place to stop dummy plugs from getting stuck at the login screen and even properly restores during reboots. You can download that here: https://github.com/Nonary/vibeshine
 
 ---
 
@@ -140,6 +143,9 @@ While virtual display solutions offer a viable alternative, especially on Window
 
 2. **Fluidity**
    - The streaming experience with dummy plugs is smoother and more consistent, similar to using a real monitor without an actual display attached.
+
+3. ** HDR Support **
+   - Easily supports Vulkan HDR.
 
 ### Drawbacks of Dummy Plugs Compared to Virtual Screens
 
@@ -188,6 +194,7 @@ Most dummy plugs are not sold with HDR enabled, and Windows will not allow HDR a
 
 ### Enabling 10-bit Color on Dummy Plugs at High Resolutions
 
+
 To stream at 10-bit color depth on Moonlight, ensure the HDR setting is enabled in Moonlight. For devices that do not support HDR:
 
 1. **Enable 10-bit Color in Moonlight**
@@ -223,9 +230,11 @@ To stream at 10-bit color depth on Moonlight, ensure the HDR setting is enabled 
 
    **Note:** Streaming and having 10 or 12-bit color yield no quality difference since Sunshine encodes at a maximum of 10 bits. The choice between 12-bit or 10-bit is due to HDMI dummy plugs not functioning well with 10-bit at 4K 30Hz.
 
-8. **Download and Configure Resolution Matcher**
+8. **Download and Configure Resolution Matcher** or **Install Vibeshine**
    - Download the [Resolution Matcher](https://github.com/Nonary/ResolutionAutomation/releases/latest).
    - In the `force10BitDepthOnUnsupportedDevices` section, set `enabled` to `true`.
+
+   Alternatively, you can also install [Vibeshine](https://github.com/Nonary/vibeshine) and configure this in the Audio/Video section.
 
    This script automates matching the client resolution and swaps the refresh rate to 30Hz when HDR is enabled, which is necessary for streaming at 10-bit color.
 
@@ -304,7 +313,7 @@ Fixing Sunshine itself for this issue is very difficult and would require a sign
 
 ## Configuring Sunshine for Dummy Plugs
 
-To ensure stable streaming with Sunshine, it's recommended to use specific scripts that address common issues, such as display name changes and monitor configurations.
+To ensure stable streaming with Sunshine, it's recommended to use specific scripts that address common issues, such as display name changes and monitor configurations. If you want a more seamless experience, you can decide to install my custom fork of Sunshine called [Vibeshine](https://github.com/Nonary/vibeshine) as all of these behaviors are built in and much more user friendly.
 
 1. **Download and Apply Recommended Scripts:**
    - **[Monitor Swap Automation Script](https://github.com/Nonary/MonitorSwapAutomation/releases/latest)**
@@ -316,28 +325,33 @@ To ensure stable streaming with Sunshine, it's recommended to use specific scrip
    - Navigate to **Configuration > Audio/Video**.
    - Ensure the **Output Name** field is left blank to prevent Sunshine from targeting a specific monitor.
 
+
 ### Recommended Scripts
 
 #### 1. Monitor Swap Automation Script
 
 - **Function:** Disables all monitors except the dummy plug to stabilize display configurations.
 - **Download:** [Monitor Swap Automation Script](https://github.com/Nonary/MonitorSwapAutomation/releases/latest)
+- Not necessary if you have [Vibeshine](https://github.com/Nonary/vibeshine) as it is built in.
 
 #### 2. Resolution Automation Script
 
 - **Function:** Matches the host resolution to various client aspect ratios and allows setting different resolutions for the host and client.
 - **Use Case:** Ideal for streaming devices like the Steam Deck, where you might want different resolutions for the host and client.
 - **Download:** [Resolution Automation Script](https://github.com/Nonary/ResolutionAutomation/releases/latest)
+- Not necessary if you have [Vibeshine](https://github.com/Nonary/vibeshine) as it is built in.
 
 #### 3. AutoHDR Script
 
 - **Function:** Automates toggling HDR settings based on the client device and, if enabled in settings, also resolves most IDDSampleDriver HDR issues.
 - **Download:** [AutoHDR Script](https://github.com/Nonary/AutoHDRSwitch/releases/latest)
+- Not necessary if you have [Vibeshine](https://github.com/Nonary/vibeshine) as it is built in.
 
 #### 4. RTSS Limiter
 
 - **Function:** Applies a global frame rate limit to match the stream's requested framerate, useful for preventing microstuttering since it is recommended to disable VSync.
 - **Download:** [RTSS Limiter](https://github.com/Nonary/RTSSLimiter/releases/latest)
+- Not necessary if you have [Vibeshine](https://github.com/Nonary/vibeshine) as it is built in.
 
 **Note:** These scripts enhance the stability and performance of your streaming setup by automating essential configuration tasks.
 
