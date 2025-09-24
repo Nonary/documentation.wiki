@@ -70,6 +70,9 @@ Thanks to the July 2024 Windows updates, most performance problems with the **ID
 4. **Easy to Trial**
    - The IDD Sample Driver can be easily removed after testing, allowing you to try it without a long-term commitment.
 
+5. **Allows full framerate capture of DLSS/FSR frame generated games**
+   - If you install RTSS, [Vibeshine](https://github.com/Nonary/vibeshine) and the virtual display and enable the DLSS Capture Fix on the application, your stream will capture at full 1:1 FPS without juddering. It works because the workaround essentially requires having a very high refresh rate (240hz+) which realistically can only be done with a virtual dummy plug.
+
 #### Problems with IDD Sample Driver
 
 1. **Glitchy HDR**
@@ -78,6 +81,8 @@ Thanks to the July 2024 Windows updates, most performance problems with the **ID
 
 2. **Poor Performance in Exclusive Fullscreen**
    - Streaming games in exclusive fullscreen may lock at 45fps or lower. However, on Windows 11, the [Optimize Windowed Mode](https://www.elevenforum.com/t/turn-on-or-off-optimizations-for-windowed-games-in-windows-11.4943/#One) feature mitigates this issue.
+   - If you install [Vibeshine](https://github.com/Nonary/vibeshine), you can also mitigate this issue entirely by setting the Capture to Windows Graphics Capture Variable/Constant.
+
 
 **Note:** Other previously reported issues, such as judder and poor performance at higher resolutions, have been fixed as of the July 2024 Windows 11 updates.
 
@@ -294,6 +299,8 @@ Fortunately, you can work around this by following these steps:
 3. **RTSS:**  
    Install and configure RTSS (available with MSI Afterburner) and add the RTSS limiter script. This ensures your game runs at the same frame rate as your stream, and RTSS generally performs better than most built-in game frame limiters.
 
+Alternatively, on [Vibeshine](https://github.com/Nonary/vibeshine) you can enable the Vsync/ULLM off toggler in the Frame Limiter config section which does the same thing.
+
 **Why It Works:**  
 Ultra Low Latency Mode reduces frames for GSYNC, but it doesn't affect displays that aren’t GSYNC-enabled—such as a virtual dummy plug. By setting the Resolution Automation Script to use the highest refresh rate, you prevent VSYNC from activating (assuming your dummy plug supports a higher refresh rate than your stream, as virtual display drivers typically do).
 
@@ -332,26 +339,26 @@ To ensure stable streaming with Sunshine, it's recommended to use specific scrip
 
 - **Function:** Disables all monitors except the dummy plug to stabilize display configurations.
 - **Download:** [Monitor Swap Automation Script](https://github.com/Nonary/MonitorSwapAutomation/releases/latest)
-- Not necessary if you have [Vibeshine](https://github.com/Nonary/vibeshine) as it is built in.
+
 
 #### 2. Resolution Automation Script
 
 - **Function:** Matches the host resolution to various client aspect ratios and allows setting different resolutions for the host and client.
 - **Use Case:** Ideal for streaming devices like the Steam Deck, where you might want different resolutions for the host and client.
 - **Download:** [Resolution Automation Script](https://github.com/Nonary/ResolutionAutomation/releases/latest)
-- Not necessary if you have [Vibeshine](https://github.com/Nonary/vibeshine) as it is built in.
+
 
 #### 3. AutoHDR Script
 
 - **Function:** Automates toggling HDR settings based on the client device and, if enabled in settings, also resolves most IDDSampleDriver HDR issues.
 - **Download:** [AutoHDR Script](https://github.com/Nonary/AutoHDRSwitch/releases/latest)
-- Not necessary if you have [Vibeshine](https://github.com/Nonary/vibeshine) as it is built in.
+
 
 #### 4. RTSS Limiter
 
 - **Function:** Applies a global frame rate limit to match the stream's requested framerate, useful for preventing microstuttering since it is recommended to disable VSync.
 - **Download:** [RTSS Limiter](https://github.com/Nonary/RTSSLimiter/releases/latest)
-- Not necessary if you have [Vibeshine](https://github.com/Nonary/vibeshine) as it is built in.
+
 
 **Note:** These scripts enhance the stability and performance of your streaming setup by automating essential configuration tasks.
 
